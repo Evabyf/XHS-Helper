@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "小红书半自动化发布助手",
+  "version": "1.0.0",
+  "description": "一键填充小红书发布页面的标题、正文和图片",
+  "permissions": ["activeTab", "tabs"],
+  "host_permissions": ["https://creator.xiaohongshu.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://creator.xiaohongshu.com/publish/publish*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
